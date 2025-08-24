@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <title>Donation Simulator</title>
+  <style>
+    body {
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    input, button {
+      margin: 5px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #00c853;
+      color: white;
+      cursor: pointer;
+    }
+
+    .alert {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      border: 2px solid #00c853;
+      border-radius: 15px;
+      padding: 20px 30px;
+      display: none;
+      animation: slideDown 0.5s ease forwards;
+      box-shadow: 0px 4px 15px rgba(0, 200, 83, 0.7);
+    }
+
+    .alert h2 {
+      margin: 0;
+      font-size: 24px;
+      color: #00e676;
+    }
+
+    .alert p {
+      margin: 10px 0 0;
+      font-size: 18px;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 סימולציית תרומה 🎉</h1>
+    <input id="donorName" type="text" placeholder="שם התורם">
+    <input id="donationAmount" type="number" placeholder="כמה תרם">
+    <input id="donationMessage" type="text" placeholder="הודעה">
+    <br>
+    <button onclick="showDonation()">הצג תרומה</button>
+  </div>
+
+  <div class="alert" id="donationAlert">
+    <h2 id="alertText"></h2>
+    <p id="alertMessage"></p>
+  </div>
+
+  <script>
+    function showDonation() {
+      const name = document.getElementById("donorName").value || "תורם אנונימי";
+      const amount = document.getElementById("donationAmount").value || "0";
+      const message = document.getElementById("donationMessage").value || "";
+
+      document.getElementById("alertText").innerText = `${name} תרם ₪${amount}!`;
+      document.getElementById("alertMessage").innerText = message;
+
+      const alertBox = document.getElementById("donationAlert");
+      alertBox.style.display = "block";
+
+      setTimeout(() => {
+        alertBox.style.display = "none";
+      }, 5000); // נעלם אחרי 5 שניות
+    }
+  </script>
+</body>
+</html>
